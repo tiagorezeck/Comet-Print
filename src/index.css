@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --pm-app: #111318;
+  --pm-workspace: #14171e;
+  --pm-subpanel: #161920;
+  --pm-panel: #181b22;
+  --pm-surface: #20242e;
+  --pm-hover: #272c38;
+  --pm-input: #111318;
+  --pm-border: #2d3342;
+  --pm-border-strong: #3d4559;
+  --pm-text-strong: #ffffff;
+  --pm-text: #f1f5f9;
+  --pm-text-soft: #e2e8f0;
+  --pm-text-muted: #cbd5e1;
+  --pm-text-dim: #94a3b8;
+  --pm-text-faint: #64748b;
+  --pm-scroll-track: #14171f;
+  --pm-scroll-thumb: #333a4a;
+  --pm-scroll-thumb-hover: #475166;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --pm-app: #eef2f6;
+  --pm-workspace: #dfe6ef;
+  --pm-subpanel: #f8fafc;
+  --pm-panel: #ffffff;
+  --pm-surface: #f1f5f9;
+  --pm-hover: #e2e8f0;
+  --pm-input: #ffffff;
+  --pm-border: #cbd5e1;
+  --pm-border-strong: #94a3b8;
+  --pm-text-strong: #0f172a;
+  --pm-text: #0f172a;
+  --pm-text-soft: #1e293b;
+  --pm-text-muted: #334155;
+  --pm-text-dim: #475569;
+  --pm-text-faint: #64748b;
+  --pm-scroll-track: #e2e8f0;
+  --pm-scroll-thumb: #94a3b8;
+  --pm-scroll-thumb-hover: #64748b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--pm-app);
+  color: var(--pm-text);
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom desktop-grade thin scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--pm-scroll-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--pm-scroll-thumb);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--pm-scroll-thumb-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media screen {
+  #print-master-print-root {
+    display: none !important;
+  }
+}
+
+@media print {
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body > *:not(#print-master-print-root) {
+    display: none !important;
+  }
+
+  #print-master-print-root {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .pm-print-page {
+    position: relative !important;
+    overflow: hidden !important;
+    break-after: page;
+    page-break-after: always;
+    box-shadow: none !important;
+    margin: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .pm-print-page:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+}
